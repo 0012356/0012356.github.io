@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)file:///C:/Users/Lenovo/Downloads/deepseek_html_20251113_94144a.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋爱观念深度测评</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        h1 {
+            color: #e91e63;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #777;
+            font-size: 1.1rem;
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e91e63, #f48fb1);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #444;
+            font-weight: 500;
+        }
+        
+        .options-container {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: #f8f8f8;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            background-color: #fce4ec;
+            border-color: #e91e63;
+            color: #e91e63;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result-container {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .result-title {
+            color: #e91e63;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .result-content {
+            text-align: left;
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .result-section {
+            margin-bottom: 25px;
+        }
+        
+        .result-section h3 {
+            color: #e91e63;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            margin-top: 20px;
+        }
+        
+        .question-counter {
+            text-align: center;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #e91e63;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>恋爱观念深度测评</h1>
+            <p class="subtitle">探索你的恋爱人格，发现更深层次的自己</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 2.5%;"></div>
+        </div>
+        
+        <div class="question-counter" id="questionCounter">第 1 题 / 共 40 题</div>
+        
+        <div id="questionsContainer">
+            <!-- 问题将通过JavaScript动态生成 -->
+        <div class="question-container active" id="question-0"><div class="question-text">1. 你心中最理想的亲密关系模式是？</div><div class="options-container"><div class="option" data-option-index="0">像知己好友，无话不谈</div><div class="option selected" data-option-index="1">像家人般温暖安稳</div><div class="option" data-option-index="2">像冒险伙伴，充满刺激</div><div class="option" data-option-index="3">像师生关系，互相启迪</div></div></div><div class="question-container" id="question-1"><div class="question-text">2. 你认为维系长久关系最重要的因素是？</div><div class="options-container"><div class="option" data-option-index="0">深厚的感情基础</div><div class="option" data-option-index="1">一致的三观和目标</div><div class="option" data-option-index="2">良好的沟通和理解</div><div class="option" data-option-index="3">强烈的吸引力</div></div></div><div class="question-container" id="question-2"><div class="question-text">3. 你如何看待个人空间在关系中的重要性？</div><div class="options-container"><div class="option" data-option-index="0">非常重要，需要独立空间</div><div class="option" data-option-index="1">比较重要，但可以协调</div><div class="option" data-option-index="2">不太重要，喜欢亲密无间</div><div class="option" data-option-index="3">视情况而定</div></div></div><div class="question-container" id="question-3"><div class="question-text">4. 你更倾向于哪种情感表达方式？</div><div class="options-container"><div class="option" data-option-index="0">直接表达，不掩饰感情</div><div class="option" data-option-index="1">含蓄表达，用行动表示</div><div class="option" data-option-index="2">根据对方反应调整表达</div><div class="option" data-option-index="3">不擅长表达情感</div></div></div><div class="question-container" id="question-4"><div class="question-text">5. 你如何理解'承诺'在关系中的意义？</div><div class="options-container"><div class="option" data-option-index="0">责任和担当的体现</div><div class="option" data-option-index="1">感情发展的必然结果</div><div class="option" data-option-index="2">形式化的约束</div><div class="option" data-option-index="3">顺其自然，不强求</div></div></div><div class="question-container" id="question-5"><div class="question-text">6. 当发现与伴侣观念不同时，你通常？</div><div class="options-container"><div class="option" data-option-index="0">积极沟通，寻求共识</div><div class="option" data-option-index="1">尊重差异，求同存异</div><div class="option" data-option-index="2">试图说服对方改变</div><div class="option" data-option-index="3">回避讨论敏感话题</div></div></div><div class="question-container" id="question-6"><div class="question-text">7. 你如何看待浪漫在关系中的角色？</div><div class="options-container"><div class="option" data-option-index="0">必不可少的重要元素</div><div class="option" data-option-index="1">锦上添花的调剂品</div><div class="option" data-option-index="2">可有可无的形式</div><div class="option" data-option-index="3">视具体情况而定</div></div></div><div class="question-container" id="question-7"><div class="question-text">8. 你更看重关系的哪个方面？</div><div class="options-container"><div class="option" data-option-index="0">情感深度和亲密度</div><div class="option" data-option-index="1">实用性和稳定性</div><div class="option" data-option-index="2">成长性和发展性</div><div class="option" data-option-index="3">自由度和舒适度</div></div></div><div class="question-container" id="question-8"><div class="question-text">9. 你如何处理过去的感情经历？</div><div class="options-container"><div class="option" data-option-index="0">坦诚分享，吸取教训</div><div class="option" data-option-index="1">适度保留，专注现在</div><div class="option" data-option-index="2">完全保密，避免提及</div><div class="option" data-option-index="3">视对方态度而定</div></div></div><div class="question-container" id="question-9"><div class="question-text">10. 你期待关系带来的最主要价值是？</div><div class="options-container"><div class="option" data-option-index="0">情感支持和陪伴</div><div class="option" data-option-index="1">个人成长和提升</div><div class="option" data-option-index="2">生活稳定和保障</div><div class="option" data-option-index="3">快乐和幸福体验</div></div></div><div class="question-container" id="question-10"><div class="question-text">11. 在发生争执时，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">立即沟通解决</div><div class="option" data-option-index="1">冷静后沟通</div><div class="option" data-option-index="2">等待对方主动</div><div class="option" data-option-index="3">回避冲突</div></div></div><div class="question-container" id="question-11"><div class="question-text">12. 你更擅长哪种沟通方式？</div><div class="options-container"><div class="option" data-option-index="0">面对面深入交流</div><div class="option" data-option-index="1">文字表达情感</div><div class="option" data-option-index="2">通过行动表达</div><div class="option" data-option-index="3">需要引导表达</div></div></div><div class="question-container" id="question-12"><div class="question-text">13. 当伴侣情绪低落时，你通常会？</div><div class="options-container"><div class="option" data-option-index="0">主动安慰开导</div><div class="option" data-option-index="1">默默陪伴支持</div><div class="option" data-option-index="2">给予空间独处</div><div class="option" data-option-index="3">帮助解决问题</div></div></div><div class="question-container" id="question-13"><div class="question-text">14. 你如何对待伴侣的社交圈？</div><div class="options-container"><div class="option" data-option-index="0">积极融入参与</div><div class="option" data-option-index="1">保持适度距离</div><div class="option" data-option-index="2">完全分开处理</div><div class="option" data-option-index="3">视熟悉程度定</div></div></div><div class="question-container" id="question-14"><div class="question-text">15. 在做出重要决定时，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">与伴侣共同商议</div><div class="option" data-option-index="1">自主决定后告知</div><div class="option" data-option-index="2">听从对方意见</div><div class="option" data-option-index="3">根据事项性质定</div></div></div><div class="question-container" id="question-15"><div class="question-text">16. 你如何处理关系中的小摩擦？</div><div class="options-container"><div class="option" data-option-index="0">立即指出解决</div><div class="option" data-option-index="1">选择性忽略</div><div class="option" data-option-index="2">积累后爆发</div><div class="option" data-option-index="3">幽默化解</div></div></div><div class="question-container" id="question-16"><div class="question-text">17. 你更看重沟通的哪个方面？</div><div class="options-container"><div class="option" data-option-index="0">诚实和透明</div><div class="option" data-option-index="1">技巧和方式</div><div class="option" data-option-index="2">时机和场合</div><div class="option" data-option-index="3">结果和效果</div></div></div><div class="question-container" id="question-17"><div class="question-text">18. 当需要表达不满时，你通常？</div><div class="options-container"><div class="option" data-option-index="0">直接明确表达</div><div class="option" data-option-index="1">委婉暗示</div><div class="option" data-option-index="2">通过他人转达</div><div class="option" data-option-index="3">隐忍不发</div></div></div><div class="question-container" id="question-18"><div class="question-text">19. 你如何对待伴侣的建议和意见？</div><div class="options-container"><div class="option" data-option-index="0">认真考虑采纳</div><div class="option" data-option-index="1">选择性接受</div><div class="option" data-option-index="2">坚持自己想法</div><div class="option" data-option-index="3">视建议质量定</div></div></div><div class="question-container" id="question-19"><div class="question-text">20. 在亲密关系中，你的情绪特点是？</div><div class="options-container"><div class="option" data-option-index="0">稳定平和</div><div class="option" data-option-index="1">敏感细腻</div><div class="option" data-option-index="2">热情奔放</div><div class="option" data-option-index="3">内敛深沉</div></div></div><div class="question-container" id="question-20"><div class="question-text">21. 你如何看待家务分工？</div><div class="options-container"><div class="option" data-option-index="0">共同承担</div><div class="option" data-option-index="1">按擅长分工</div><div class="option" data-option-index="2">轮流负责</div><div class="option" data-option-index="3">随性处理</div></div></div><div class="question-container" id="question-21"><div class="question-text">22. 在财务管理方面，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">共同管理</div><div class="option" data-option-index="1">各自独立</div><div class="option" data-option-index="2">一人主导</div><div class="option" data-option-index="3">视收入情况</div></div></div><div class="question-container" id="question-22"><div class="question-text">23. 你的休闲时间通常如何安排？</div><div class="options-container"><div class="option" data-option-index="0">以伴侣为中心</div><div class="option" data-option-index="1">个人活动为主</div><div class="option" data-option-index="2">平衡个人与共同</div><div class="option" data-option-index="3">随心情决定</div></div></div><div class="question-container" id="question-23"><div class="question-text">24. 你如何看待节日和纪念日？</div><div class="options-container"><div class="option" data-option-index="0">重要且需要仪式感</div><div class="option" data-option-index="1">平常心对待</div><div class="option" data-option-index="2">视对方重视程度</div><div class="option" data-option-index="3">享受但不强求</div></div></div><div class="question-container" id="question-24"><div class="question-text">25. 在饮食习惯差异上，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">迁就对方口味</div><div class="option" data-option-index="1">各自保持习惯</div><div class="option" data-option-index="2">寻找折中方案</div><div class="option" data-option-index="3">尝试互相影响</div></div></div><div class="question-container" id="question-25"><div class="question-text">26. 你如何看待个人卫生习惯？</div><div class="options-container"><div class="option" data-option-index="0">非常重要</div><div class="option" data-option-index="1">比较重要</div><div class="option" data-option-index="2">不太在意</div><div class="option" data-option-index="3">可以调整</div></div></div><div class="question-container" id="question-26"><div class="question-text">27. 在作息时间不一致时，你通常？</div><div class="options-container"><div class="option" data-option-index="0">调整自己配合</div><div class="option" data-option-index="1">保持各自习惯</div><div class="option" data-option-index="2">寻找折中方案</div><div class="option" data-option-index="3">视重要程度定</div></div></div><div class="question-container" id="question-27"><div class="question-text">28. 你如何处理个人物品共享？</div><div class="options-container"><div class="option" data-option-index="0">完全共享</div><div class="option" data-option-index="1">部分共享</div><div class="option" data-option-index="2">严格区分</div><div class="option" data-option-index="3">随性而为</div></div></div><div class="question-container" id="question-28"><div class="question-text">29. 在社交娱乐方面，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">共同参与</div><div class="option" data-option-index="1">各自独立</div><div class="option" data-option-index="2">主要共同，偶尔独立</div><div class="option" data-option-index="3">主要独立，偶尔共同</div></div></div><div class="question-container" id="question-29"><div class="question-text">30. 你如何看待生活情趣？</div><div class="options-container"><div class="option" data-option-index="0">非常重要</div><div class="option" data-option-index="1">比较重要</div><div class="option" data-option-index="2">可有可无</div><div class="option" data-option-index="3">视心情而定</div></div></div><div class="question-container" id="question-30"><div class="question-text">31. 你如何看待婚姻？</div><div class="options-container"><div class="option" data-option-index="0">感情的必然归宿</div><div class="option" data-option-index="1">人生的选项之一</div><div class="option" data-option-index="2">形式化的程序</div><div class="option" data-option-index="3">尚未考虑清楚</div></div></div><div class="question-container" id="question-31"><div class="question-text">32. 在生育观念上，你倾向于？</div><div class="options-container"><div class="option" data-option-index="0">希望有孩子</div><div class="option" data-option-index="1">坚持丁克</div><div class="option" data-option-index="2">顺其自然</div><div class="option" data-option-index="3">视情况决定</div></div></div><div class="question-container" id="question-32"><div class="question-text">33. 在职业发展方面，你期望伴侣？</div><div class="options-container"><div class="option" data-option-index="0">全力支持自己</div><div class="option" data-option-index="1">共同进步成长</div><div class="option" data-option-index="2">互不干涉</div><div class="option" data-option-index="3">视发展阶段定</div></div></div><div class="question-container" id="question-33"><div class="question-text">34. 你如何看待与父母同住的问题？</div><div class="options-container"><div class="option" data-option-index="0">愿意同住</div><div class="option" data-option-index="1">坚决不同住</div><div class="option" data-option-index="2">短期可以接受</div><div class="option" data-option-index="3">视具体情况</div></div></div><div class="question-container" id="question-34"><div class="question-text">35. 在居住地点选择上，你更看重？</div><div class="options-container"><div class="option" data-option-index="0">职业发展机会</div><div class="option" data-option-index="1">生活质量</div><div class="option" data-option-index="2">家人 proximity</div><div class="option" data-option-index="3">个人偏好</div></div></div><div class="question-container" id="question-35"><div class="question-text">36. 你如何处理与对方家庭的关系？</div><div class="options-container"><div class="option" data-option-index="0">积极融入</div><div class="option" data-option-index="1">保持距离</div><div class="option" data-option-index="2">适度往来</div><div class="option" data-option-index="3">视对方态度</div></div></div><div class="question-container" id="question-36"><div class="question-text">37. 在长期关系中，你最害怕？</div><div class="options-container"><div class="option" data-option-index="0">失去自我</div><div class="option" data-option-index="1">被背叛</div><div class="option" data-option-index="2">激情消退</div><div class="option" data-option-index="3">沟通障碍</div></div></div><div class="question-container" id="question-37"><div class="question-text">38. 你如何看待个人成长与关系的关系？</div><div class="options-container"><div class="option" data-option-index="0">关系促进成长</div><div class="option" data-option-index="1">独立于关系</div><div class="option" data-option-index="2">可能冲突</div><div class="option" data-option-index="3">相辅相成</div></div></div><div class="question-container" id="question-38"><div class="question-text">39. 在困难时期，你期望伴侣？</div><div class="options-container"><div class="option" data-option-index="0">共同承担</div><div class="option" data-option-index="1">给予空间</div><div class="option" data-option-index="2">提供建议</div><div class="option" data-option-index="3">情感支持</div></div></div><div class="question-container" id="question-39"><div class="question-text">40. 你如何定义关系的成功？</div><div class="options-container"><div class="option" data-option-index="0">长久稳定</div><div class="option" data-option-index="1">幸福快乐</div><div class="option" data-option-index="2">共同成长</div><div class="option" data-option-index="3">彼此成就</div></div></div></div>
+        
+        <div class="navigation">
+            <button id="prevBtn" disabled="">上一题</button>
+            <button id="nextBtn">下一题</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="loader"></div>
+            <p>正在分析您的答案，生成专属报告...</p>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-title">您的恋爱人格分析报告</h2>
+            <div class="result-content" id="resultContent">
+                <!-- 结果内容将通过JavaScript动态生成 -->
+            </div>
+            <button class="restart-btn" id="restartBtn">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        // 问卷数据
+        const questionnaire = [
+            // 第一部分：爱情认知与价值观（1-10题）
+            {
+                question: "你心中最理想的亲密关系模式是？",
+                options: [
+                    "像知己好友，无话不谈",
+                    "像家人般温暖安稳",
+                    "像冒险伙伴，充满刺激",
+                    "像师生关系，互相启迪"
+                ],
+                category: "values"
+            },
+            {
+                question: "你认为维系长久关系最重要的因素是？",
+                options: [
+                    "深厚的感情基础",
+                    "一致的三观和目标",
+                    "良好的沟通和理解",
+                    "强烈的吸引力"
+                ],
+                category: "values"
+            },
+            {
+                question: "你如何看待个人空间在关系中的重要性？",
+                options: [
+                    "非常重要，需要独立空间",
+                    "比较重要，但可以协调",
+                    "不太重要，喜欢亲密无间",
+                    "视情况而定"
+                ],
+                category: "values"
+            },
+            {
+                question: "你更倾向于哪种情感表达方式？",
+                options: [
+                    "直接表达，不掩饰感情",
+                    "含蓄表达，用行动表示",
+                    "根据对方反应调整表达",
+                    "不擅长表达情感"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你如何理解'承诺'在关系中的意义？",
+                options: [
+                    "责任和担当的体现",
+                    "感情发展的必然结果",
+                    "形式化的约束",
+                    "顺其自然，不强求"
+                ],
+                category: "values"
+            },
+            {
+                question: "当发现与伴侣观念不同时，你通常？",
+                options: [
+                    "积极沟通，寻求共识",
+                    "尊重差异，求同存异",
+                    "试图说服对方改变",
+                    "回避讨论敏感话题"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你如何看待浪漫在关系中的角色？",
+                options: [
+                    "必不可少的重要元素",
+                    "锦上添花的调剂品",
+                    "可有可无的形式",
+                    "视具体情况而定"
+                ],
+                category: "values"
+            },
+            {
+                question: "你更看重关系的哪个方面？",
+                options: [
+                    "情感深度和亲密度",
+                    "实用性和稳定性",
+                    "成长性和发展性",
+                    "自由度和舒适度"
+                ],
+                category: "values"
+            },
+            {
+                question: "你如何处理过去的感情经历？",
+                options: [
+                    "坦诚分享，吸取教训",
+                    "适度保留，专注现在",
+                    "完全保密，避免提及",
+                    "视对方态度而定"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你期待关系带来的最主要价值是？",
+                options: [
+                    "情感支持和陪伴",
+                    "个人成长和提升",
+                    "生活稳定和保障",
+                    "快乐和幸福体验"
+                ],
+                category: "values"
+            },
+            // 第二部分：相处模式与沟通风格（11-20题）
+            {
+                question: "在发生争执时，你倾向于？",
+                options: [
+                    "立即沟通解决",
+                    "冷静后沟通",
+                    "等待对方主动",
+                    "回避冲突"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你更擅长哪种沟通方式？",
+                options: [
+                    "面对面深入交流",
+                    "文字表达情感",
+                    "通过行动表达",
+                    "需要引导表达"
+                ],
+                category: "communication"
+            },
+            {
+                question: "当伴侣情绪低落时，你通常会？",
+                options: [
+                    "主动安慰开导",
+                    "默默陪伴支持",
+                    "给予空间独处",
+                    "帮助解决问题"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你如何对待伴侣的社交圈？",
+                options: [
+                    "积极融入参与",
+                    "保持适度距离",
+                    "完全分开处理",
+                    "视熟悉程度定"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "在做出重要决定时，你倾向于？",
+                options: [
+                    "与伴侣共同商议",
+                    "自主决定后告知",
+                    "听从对方意见",
+                    "根据事项性质定"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你如何处理关系中的小摩擦？",
+                options: [
+                    "立即指出解决",
+                    "选择性忽略",
+                    "积累后爆发",
+                    "幽默化解"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你更看重沟通的哪个方面？",
+                options: [
+                    "诚实和透明",
+                    "技巧和方式",
+                    "时机和场合",
+                    "结果和效果"
+                ],
+                category: "communication"
+            },
+            {
+                question: "当需要表达不满时，你通常？",
+                options: [
+                    "直接明确表达",
+                    "委婉暗示",
+                    "通过他人转达",
+                    "隐忍不发"
+                ],
+                category: "communication"
+            },
+            {
+                question: "你如何对待伴侣的建议和意见？",
+                options: [
+                    "认真考虑采纳",
+                    "选择性接受",
+                    "坚持自己想法",
+                    "视建议质量定"
+                ],
+                category: "communication"
+            },
+            {
+                question: "在亲密关系中，你的情绪特点是？",
+                options: [
+                    "稳定平和",
+                    "敏感细腻",
+                    "热情奔放",
+                    "内敛深沉"
+                ],
+                category: "communication"
+            },
+            // 第三部分：生活习惯与日常相处（21-30题）
+            {
+                question: "你如何看待家务分工？",
+                options: [
+                    "共同承担",
+                    "按擅长分工",
+                    "轮流负责",
+                    "随性处理"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "在财务管理方面，你倾向于？",
+                options: [
+                    "共同管理",
+                    "各自独立",
+                    "一人主导",
+                    "视收入情况"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "你的休闲时间通常如何安排？",
+                options: [
+                    "以伴侣为中心",
+                    "个人活动为主",
+                    "平衡个人与共同",
+                    "随心情决定"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "你如何看待节日和纪念日？",
+                options: [
+                    "重要且需要仪式感",
+                    "平常心对待",
+                    "视对方重视程度",
+                    "享受但不强求"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "在饮食习惯差异上，你倾向于？",
+                options: [
+                    "迁就对方口味",
+                    "各自保持习惯",
+                    "寻找折中方案",
+                    "尝试互相影响"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "你如何看待个人卫生习惯？",
+                options: [
+                    "非常重要",
+                    "比较重要",
+                    "不太在意",
+                    "可以调整"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "在作息时间不一致时，你通常？",
+                options: [
+                    "调整自己配合",
+                    "保持各自习惯",
+                    "寻找折中方案",
+                    "视重要程度定"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "你如何处理个人物品共享？",
+                options: [
+                    "完全共享",
+                    "部分共享",
+                    "严格区分",
+                    "随性而为"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "在社交娱乐方面，你倾向于？",
+                options: [
+                    "共同参与",
+                    "各自独立",
+                    "主要共同，偶尔独立",
+                    "主要独立，偶尔共同"
+                ],
+                category: "lifestyle"
+            },
+            {
+                question: "你如何看待生活情趣？",
+                options: [
+                    "非常重要",
+                    "比较重要",
+                    "可有可无",
+                    "视心情而定"
+                ],
+                category: "lifestyle"
+            },
+            // 第四部分：未来规划与核心需求（31-40题）
+            {
+                question: "你如何看待婚姻？",
+                options: [
+                    "感情的必然归宿",
+                    "人生的选项之一",
+                    "形式化的程序",
+                    "尚未考虑清楚"
+                ],
+                category: "future"
+            },
+            {
+                question: "在生育观念上，你倾向于？",
+                options: [
+                    "希望有孩子",
+                    "坚持丁克",
+                    "顺其自然",
+                    "视情况决定"
+                ],
+                category: "future"
+            },
+            {
+                question: "在职业发展方面，你期望伴侣？",
+                options: [
+                    "全力支持自己",
+                    "共同进步成长",
+                    "互不干涉",
+                    "视发展阶段定"
+                ],
+                category: "future"
+            },
+            {
+                question: "你如何看待与父母同住的问题？",
+                options: [
+                    "愿意同住",
+                    "坚决不同住",
+                    "短期可以接受",
+                    "视具体情况"
+                ],
+                category: "future"
+            },
+            {
+                question: "在居住地点选择上，你更看重？",
+                options: [
+                    "职业发展机会",
+                    "生活质量",
+                    "家人 proximity",
+                    "个人偏好"
+                ],
+                category: "future"
+            },
+            {
+                question: "你如何处理与对方家庭的关系？",
+                options: [
+                    "积极融入",
+                    "保持距离",
+                    "适度往来",
+                    "视对方态度"
+                ],
+                category: "future"
+            },
+            {
+                question: "在长期关系中，你最害怕？",
+                options: [
+                    "失去自我",
+                    "被背叛",
+                    "激情消退",
+                    "沟通障碍"
+                ],
+                category: "future"
+            },
+            {
+                question: "你如何看待个人成长与关系的关系？",
+                options: [
+                    "关系促进成长",
+                    "独立于关系",
+                    "可能冲突",
+                    "相辅相成"
+                ],
+                category: "future"
+            },
+            {
+                question: "在困难时期，你期望伴侣？",
+                options: [
+                    "共同承担",
+                    "给予空间",
+                    "提供建议",
+                    "情感支持"
+                ],
+                category: "future"
+            },
+            {
+                question: "你如何定义关系的成功？",
+                options: [
+                    "长久稳定",
+                    "幸福快乐",
+                    "共同成长",
+                    "彼此成就"
+                ],
+                category: "future"
+            }
+        ];
+
+        // 应用状态
+        const state = {
+            currentQuestion: 0,
+            answers: new Array(questionnaire.length).fill(null),
+            analysis: {
+                values: { score: 0, count: 0 },
+                communication: { score: 0, count: 0 },
+                lifestyle: { score: 0, count: 0 },
+                future: { score: 0, count: 0 }
+            }
+        };
+
+        // DOM元素
+        const questionsContainer = document.getElementById('questionsContainer');
+        const progressBar = document.getElementById('progressBar');
+        const questionCounter = document.getElementById('questionCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const loading = document.getElementById('loading');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultContent = document.getElementById('resultContent');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // 初始化问卷
+        function initQuestionnaire() {
+            questionnaire.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.id = `question-${index}`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${q.question}`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container';
+                
+                q.options.forEach((option, optIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.textContent = option;
+                    optionDiv.dataset.optionIndex = optIndex;
+                    optionDiv.addEventListener('click', () => selectOption(index, optIndex));
+                    optionsContainer.appendChild(optionDiv);
+                });
+                
+                questionDiv.appendChild(questionText);
+                questionDiv.appendChild(optionsContainer);
+                questionsContainer.appendChild(questionDiv);
+            });
+            
+            showQuestion(0);
+            updateProgress();
+        }
+
+        // 显示指定问题
+        function showQuestion(index) {
+            document.querySelectorAll('.question-container').forEach((q, i) => {
+                q.classList.toggle('active', i === index);
+            });
+            
+            state.currentQuestion = index;
+            updateProgress();
+            updateNavigation();
+            
+            // 如果之前已经选择过答案，恢复选择状态
+            if (state.answers[index] !== null) {
+                const options = document.querySelectorAll(`#question-${index} .option`);
+                options.forEach((opt, i) => {
+                    opt.classList.toggle('selected', i === state.answers[index]);
+                });
+            }
+        }
+
+        // 选择选项
+        function selectOption(questionIndex, optionIndex) {
+            state.answers[questionIndex] = optionIndex;
+            
+            // 更新UI显示选择状态
+            const options = document.querySelectorAll(`#question-${questionIndex} .option`);
+            options.forEach((opt, i) => {
+                opt.classList.toggle('selected', i === optionIndex);
+            });
+            
+            updateNavigation();
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = ((state.currentQuestion + 1) / questionnaire.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            questionCounter.textContent = `第 ${state.currentQuestion + 1} 题 / 共 ${questionnaire.length} 题`;
+        }
+
+        // 更新导航按钮状态
+        function updateNavigation() {
+            prevBtn.disabled = state.currentQuestion === 0;
+            
+            const currentAnswer = state.answers[state.currentQuestion];
+            nextBtn.textContent = state.currentQuestion === questionnaire.length - 1 ? '查看结果' : '下一题';
+            nextBtn.disabled = currentAnswer === null;
+        }
+
+        // 上一题
+        prevBtn.addEventListener('click', () => {
+            if (state.currentQuestion > 0) {
+                showQuestion(state.currentQuestion - 1);
+            }
+        });
+
+        // 下一题/查看结果
+        nextBtn.addEventListener('click', () => {
+            if (state.currentQuestion < questionnaire.length - 1) {
+                showQuestion(state.currentQuestion + 1);
+            } else {
+                // 所有问题已回答，显示结果
+                showResults();
+            }
+        });
+
+        // 分析答案并显示结果
+        function showResults() {
+            // 隐藏问题界面，显示加载界面
+            document.querySelector('.navigation').style.display = 'none';
+            questionsContainer.style.display = 'none';
+            loading.style.display = 'block';
+            
+            // 模拟分析过程
+            setTimeout(() => {
+                loading.style.display = 'none';
+                resultContainer.style.display = 'block';
+                
+                // 生成分析报告
+                generateAnalysisReport();
+            }, 2000);
+        }
+
+        // 生成分析报告
+        function generateAnalysisReport() {
+            // 计算各维度得分
+            questionnaire.forEach((q, index) => {
+                const answer = state.answers[index];
+                if (answer !== null) {
+                    state.analysis[q.category].score += answer;
+                    state.analysis[q.category].count++;
+                }
+            });
+            
+            // 计算平均分
+            Object.keys(state.analysis).forEach(category => {
+                if (state.analysis[category].count > 0) {
+                    state.analysis[category].average = state.analysis[category].score / state.analysis[category].count;
+                }
+            });
+            
+            // 生成报告内容
+            let reportHTML = '';
+            
+            // 总体评价
+            reportHTML += `
+                <div class="result-section">
+                    <h3>总体评价</h3>
+                    <p>基于您的回答，我们分析了您在恋爱关系中的核心特质和倾向。以下是您的个性化分析报告：</p>
+                </div>
+            `;
+            
+            // 价值观分析
+            reportHTML += `
+                <div class="result-section">
+                    <h3>价值观分析</h3>
+                    <p>${getValuesAnalysis()}</p>
+                </div>
+            `;
+            
+            // 沟通风格分析
+            reportHTML += `
+                <div class="result-section">
+                    <h3>沟通风格分析</h3>
+                    <p>${getCommunicationAnalysis()}</p>
+                </div>
+            `;
+            
+            // 生活方式分析
+            reportHTML += `
+                <div class="result-section">
+                    <h3>生活方式分析</h3>
+                    <p>${getLifestyleAnalysis()}</p>
+                </div>
+            `;
+            
+            // 未来规划分析
+            reportHTML += `
+                <div class="result-section">
+                    <h3>未来规划分析</h3>
+                    <p>${getFutureAnalysis()}</p>
+                </div>
+            `;
+            
+            // 建议
+            reportHTML += `
+                <div class="result-section">
+                    <h3>关系建议</h3>
+                    <p>${getRecommendations()}</p>
+                </div>
+            `;
+            
+            resultContent.innerHTML = reportHTML;
+        }
+
+        // 各维度分析函数
+        function getValuesAnalysis() {
+            const avg = state.analysis.values.average;
+            if (avg <= 1) return "您重视关系的深度和稳定性，倾向于建立长期、忠诚的伴侣关系。您可能更看重情感连接的质量而非数量，寻求能够共同成长的伴侣。";
+            if (avg <= 2) return "您在关系中寻求平衡，既重视情感的深度，也关注关系的实际层面。您可能是一个务实的浪漫主义者，在理想与现实之间找到平衡点。";
+            return "您重视关系中的自由和个人空间，倾向于保持一定独立性。您可能更看重关系的质量和双方的共同成长，而非传统的关系形式。";
+        }
+
+        function getCommunicationAnalysis() {
+            const avg = state.analysis.communication.average;
+            if (avg <= 1) return "您的沟通风格直接而开放，倾向于坦诚表达自己的想法和感受。您在关系中重视透明度和真实性，但也需要注意表达方式以免伤害对方。";
+            if (avg <= 2) return "您的沟通风格平衡而周到，既能够表达自己的需求，也能够考虑对方的感受。您在冲突中倾向于寻求双方都能接受的解决方案。";
+            return "您的沟通风格较为内敛，可能不擅长直接表达情感。您更倾向于通过行动而非言语来表达关心，需要注意在关系中确保自己的需求得到表达和理解。";
+        }
+
+        function getLifestyleAnalysis() {
+            const avg = state.analysis.lifestyle.average;
+            if (avg <= 1) return "您倾向于与伴侣共享生活的大部分方面，重视共同活动和体验。您在关系中可能更愿意调整自己的习惯以适应伴侣，寻求生活的和谐统一。";
+            if (avg <= 2) return "您在关系中寻求个人空间与共同生活的平衡。您重视与伴侣的共享体验，但也需要保持一定的独立性和个人时间。";
+            return "您在关系中高度重视个人空间和独立性，倾向于保持各自的生活习惯和社交圈。您可能需要一个同样重视个人空间的伴侣，能够理解并尊重彼此的需要。";
+        }
+
+        function getFutureAnalysis() {
+            const avg = state.analysis.future.average;
+            if (avg <= 1) return "您对关系有明确的长期规划，重视稳定性和承诺。您可能倾向于传统的关系模式，寻求建立家庭和长久的伴侣关系。";
+            if (avg <= 2) return "您对关系的未来持开放而务实的态度，既考虑长期可能性，也重视当下的体验。您在规划未来时会综合考虑多种因素，保持灵活性。";
+            return "您对关系的未来持较为随性的态度，更重视当下的连接和体验。您可能不太受传统关系模式的约束，更关注关系本身的质量而非形式。";
+        }
+
+        function getRecommendations() {
+            let recommendations = [];
+            
+            // 基于各维度得分提供建议
+            if (state.analysis.values.average <= 1) {
+                recommendations.push("在追求关系深度的同时，也要给关系留出呼吸的空间，避免过度依赖。");
+            }
+            
+            if (state.analysis.communication.average >= 2.5) {
+                recommendations.push("尝试更直接地表达您的需求和感受，清晰的沟通可以减少误解，增进亲密感。");
+            }
+            
+            if (state.analysis.lifestyle.average >= 2) {
+                recommendations.push("与伴侣讨论并明确彼此对个人空间的需求，找到双方都舒适的平衡点。");
+            }
+            
+            if (state.analysis.future.average <= 1.5) {
+                recommendations.push("在规划未来的同时，也要享受关系当下的美好，避免让长远目标压倒了当下的连接。");
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push("您的关系观念较为平衡，继续保持开放和沟通的态度，有助于建立健康持久的关系。");
+            }
+            
+            return recommendations.join(" ");
+        }
+
+        // 重新开始测试
+        restartBtn.addEventListener('click', () => {
+            // 重置状态
+            state.currentQuestion = 0;
+            state.answers.fill(null);
+            
+            // 重置UI
+            document.querySelector('.navigation').style.display = 'flex';
+            questionsContainer.style.display = 'block';
+            resultContainer.style.display = 'none';
+            
+            // 清除所有选项的选择状态
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // 显示第一个问题
+            showQuestion(0);
+            updateNavigation();
+        });
+
+        // 初始化应用
+        initQuestionnaire();
+    </script>
+
+</body></html>
